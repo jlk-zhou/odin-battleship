@@ -73,7 +73,7 @@ describe("The Gameboard Class", () => {
     const submarine = new Ship("submarine");
 
     gameboard.placeShip(battleship, [2, 5]);
-    gameboard.placeShip(submarine, [4, 4], 1); 
+    gameboard.placeShip(submarine, [4, 4], 1);
 
     expect(gameboard.grid[2][5].ship.name).toBe("battleship");
     expect(gameboard.grid[3][5].ship.name).toBe("battleship");
@@ -82,6 +82,50 @@ describe("The Gameboard Class", () => {
 
     expect(gameboard.grid[4][4].ship).toBeNull();
     expect(gameboard.grid[4][6].ship).toBeNull();
+  });
+
+  test("Receive attack function can hit ships", () => {
+    const gameboard = new Gameboard();
+    const cruiser = new Ship("cruiser");
+
+    gameboard.placeShip(cruiser, [5, 3]);
+
+    gameboard.receiveAttack([6, 3]);
+    gameboard.receiveAttack([7, 3]);
+
+    expect(gameboard.grid[4][3].shot).toBe(false);
+
+    expect(gameboard.grid[5][3].shot).toBe(false);
+    expect(gameboard.grid[6][3].shot).toBe(true);
+    expect(gameboard.grid[7][3].shot).toBe(true);
+
+    expect(gameboard.grid[8][3].shot).toBe(false);
+
+    expect(gameboard.grid[6][3].ship.hits).toBe(2);
+  });
+
+  test("Receive attack function can sink ships", () => {
+    const gameboard = new Gameboard();
+    const destroyer = new Ship("destroyer");
+
+    gameboard.placeShip(destroyer, [3, 3], 1);
+
+    gameboard.receiveAttack([3, 3]);
+    gameboard.receiveAttack([3, 4]);
+
+    expect(gameboard.grid[3][3].ship.isSunk()).toBe(true);
+  });
+
+  test("Gameboard records missed attacks", () => {
+    const gameboard = new Gameboard();
+
+    gameboard.receiveAttack([3, 3]);
+    gameboard.receiveAttack([6, 7]);
+
+    expect(gameboard.grid[3][3].shot).toBe(true);
+    expect(gameboard.grid[6][7].shot).toBe(true);
+    expect(gameboard.grid[5][6].shot).toBe(false);
+    expect(gameboard.grid[8][8].shot).toBe(false);
   });
 });
 

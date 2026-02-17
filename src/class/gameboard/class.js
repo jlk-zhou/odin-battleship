@@ -22,6 +22,16 @@ class Gameboard {
     }
   }
 
+  receiveAttack(coordinate) {
+    const cell = this.#grid[coordinate[0]][coordinate[1]];
+    cell.shoot();
+    
+    const ship = cell.ship;
+    if (ship) {
+      ship.hit();
+    }
+  }
+
   #populateGrid() {
     const grid = [];
     for (let i = 0; i < 10; i++) {
@@ -51,16 +61,27 @@ class Gameboard {
 
 class Cell {
   #ship;
-  constructor(ship = null) {
+  #shot;
+
+  constructor(ship = null, shot = false) {
     this.#ship = ship;
+    this.#shot = shot;
   }
 
   get ship() {
     return this.#ship;
   }
 
+  get shot() {
+    return this.#shot;
+  }
+
   set ship(newShip) {
     this.#ship = newShip;
+  }
+
+  shoot() {
+    this.#shot = true;
   }
 }
 
