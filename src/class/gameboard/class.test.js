@@ -27,6 +27,9 @@ describe("The Gameboard Class", () => {
     const cruiser = new Ship("cruiser");
     gameboard.placeShip(cruiser, [0, 0]);
 
+    const shipPlaced = gameboard.ships.find((ship) => ship.name === "cruiser");
+    expect(shipPlaced.name).toBe("cruiser");
+
     expect(gameboard.grid[0][0].ship.name).toBe("cruiser");
     expect(gameboard.grid[1][0].ship.name).toBe("cruiser");
     expect(gameboard.grid[2][0].ship.name).toBe("cruiser");
@@ -39,6 +42,15 @@ describe("The Gameboard Class", () => {
 
     gameboard.placeShip(carrier, [2, 3], 0);
     gameboard.placeShip(submarine, [4, 6], 1);
+
+    const shipsPlaced = gameboard.ships;
+    const carrierPlaced = shipsPlaced.find((ship) => ship.name === "carrier");
+    const submarinePlaced = shipsPlaced.find(
+      (ship) => ship.name === "submarine",
+    );
+
+    expect(carrierPlaced.name).toBe("carrier");
+    expect(submarinePlaced.name).toBe("submarine");
 
     // Carrier has been placed at the right spot
     expect(gameboard.grid[2][3].ship.name).toBe("carrier");
@@ -102,6 +114,11 @@ describe("The Gameboard Class", () => {
     expect(gameboard.grid[8][3].shot).toBe(false);
 
     expect(gameboard.grid[6][3].ship.hits).toBe(2);
+    expect(cruiser.hits).toBe(2);
+    const cruiserPlaced = gameboard.ships.find(
+      (ship) => ship.name === "cruiser",
+    );
+    expect(cruiserPlaced.hits).toBe(2);
   });
 
   test("Receive attack function can sink ships", () => {
@@ -127,6 +144,41 @@ describe("The Gameboard Class", () => {
     expect(gameboard.grid[5][6].shot).toBe(false);
     expect(gameboard.grid[8][8].shot).toBe(false);
   });
+
+  test("Gameboard reports if all ships are sunk", () => {
+    const gameboard = new Gameboard();
+    const submarine = new Ship("submarine");
+    const destroyer = new Ship("destroyer");
+
+    gameboard.placeShip(submarine, [3, 6]);
+    gameboard.placeShip(destroyer, [7, 7], 1);
+
+    gameboard.receiveAttack([3, 6]);
+    gameboard.receiveAttack([4, 6]);
+    gameboard.receiveAttack([5, 6]);
+
+    gameboard.receiveAttack([7, 7]);
+    gameboard.receiveAttack([7, 8]);
+
+    expect(gameboard.isAllSunk()).toBe(true); 
+  });
+
+  test("Gameboard reports if not all ships are sunk", () => {
+    const gameboard = new Gameboard(); 
+    const battleship = new Ship("battleship"); 
+    const cruiser = new Ship("cruiser"); 
+
+    gameboard.placeShip(battleship, [0, 9]); 
+    gameboard.placeShip(cruiser, [2, 2], 1); 
+
+    gameboard.receiveAttack([3, 9]); 
+    gameboard.receiveAttack([1, 9]); 
+    gameboard.receiveAttack([2, 2]); 
+    gameboard.receiveAttack([2, 3]); 
+    gameboard.receiveAttack([8, 8]); 
+
+    expect(gameboard.isAllSunk()).toBe(false); 
+  })
 });
 
 describe("The Cell class", () => {

@@ -1,12 +1,17 @@
 class Gameboard {
   #grid;
-
+  #ships;
   constructor() {
     this.#grid = this.#populateGrid();
+    this.#ships = [];
   }
 
   get grid() {
     return this.#grid;
+  }
+
+  get ships() {
+    return this.#ships;
   }
 
   placeShip(ship, coordinate, vertically = 0) {
@@ -19,17 +24,24 @@ class Gameboard {
         this.grid[loc[0]][loc[1]].ship = ship;
         loc[vertically] += 1;
       }
+      this.#ships.push(ship);
     }
   }
 
   receiveAttack(coordinate) {
     const cell = this.#grid[coordinate[0]][coordinate[1]];
     cell.shoot();
-    
+
     const ship = cell.ship;
     if (ship) {
       ship.hit();
     }
+  }
+
+  isAllSunk() {
+    const shipsNotSunk = this.#ships.filter((ship) => ship.isSunk() === false);
+    if (shipsNotSunk.length === 0) return true;
+    else return false;
   }
 
   #populateGrid() {
