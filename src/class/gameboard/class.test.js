@@ -22,26 +22,67 @@ describe("The Gameboard Class", () => {
     }
   });
 
-  test("Able to place a ship on the gameboard vertically", () => {
+  test("Able to recognize the exact ship once it's placed", () => {
     const gameboard = new Gameboard();
-    const ship = new Ship(4);
-    gameboard.placeShip(ship, [0, 0]);
+    const cruiser = new Ship("cruiser");
+    gameboard.placeShip(cruiser, [0, 0]);
 
-    expect(gameboard.grid[0][0].occupied).toBe(true);
-    expect(gameboard.grid[0][1].occupied).toBe(true);
-    expect(gameboard.grid[0][2].occupied).toBe(true);
-    expect(gameboard.grid[0][3].occupied).toBe(true);
+    expect(gameboard.grid[0][0].ship.name).toBe("cruiser");
+    expect(gameboard.grid[1][0].ship.name).toBe("cruiser");
+    expect(gameboard.grid[2][0].ship.name).toBe("cruiser");
   });
 
-  test("Able to recognize the exact ship once it's placed", () => {
-    const gameboard = new Gameboard(); 
-    const cruiser = new Ship("cruiser", 3); 
-    gameboard.placeShip(cruiser, [0, 0]); 
+  test("Able to place two ships at once, vertically and horizontally", () => {
+    const gameboard = new Gameboard();
+    const carrier = new Ship("carrier");
+    const submarine = new Ship("submarine");
 
-    expect(gameboard.grid[0][0].ship.name).toBe("cruiser"); 
-    expect(gameboard.grid[0][1].ship.name).toBe("cruiser"); 
-    expect(gameboard.grid[0][2].ship.name).toBe("cruiser"); 
-  })
+    gameboard.placeShip(carrier, [2, 3], 0);
+    gameboard.placeShip(submarine, [4, 6], 1);
+
+    // Carrier has been placed at the right spot
+    expect(gameboard.grid[2][3].ship.name).toBe("carrier");
+    expect(gameboard.grid[3][3].ship.name).toBe("carrier");
+    expect(gameboard.grid[4][3].ship.name).toBe("carrier");
+    expect(gameboard.grid[5][3].ship.name).toBe("carrier");
+    expect(gameboard.grid[6][3].ship.name).toBe("carrier");
+
+    // So is the sub
+    expect(gameboard.grid[4][6].ship.name).toBe("submarine");
+    expect(gameboard.grid[4][7].ship.name).toBe("submarine");
+    expect(gameboard.grid[4][8].ship.name).toBe("submarine");
+  });
+
+  test("Doesn't place ship if out of bound", () => {
+    const gameboard = new Gameboard();
+    const cruiser = new Ship("cruiser");
+    const destroyer = new Ship("destroyer");
+
+    gameboard.placeShip(cruiser, [8, 5]);
+    gameboard.placeShip(destroyer, [3, 9], 1);
+
+    expect(gameboard.grid[8][5].ship).toBeNull();
+    expect(gameboard.grid[9][5].ship).toBeNull();
+
+    expect(gameboard.grid[3][9].ship).toBeNull();
+  });
+
+  test("Doesn't place ship if it collides with another ship", () => {
+    const gameboard = new Gameboard();
+    const battleship = new Ship("battleship");
+    const submarine = new Ship("submarine");
+
+    gameboard.placeShip(battleship, [2, 5]);
+    gameboard.placeShip(submarine, [4, 4], 1); 
+
+    expect(gameboard.grid[2][5].ship.name).toBe("battleship");
+    expect(gameboard.grid[3][5].ship.name).toBe("battleship");
+    expect(gameboard.grid[4][5].ship.name).toBe("battleship");
+    expect(gameboard.grid[5][5].ship.name).toBe("battleship");
+
+    expect(gameboard.grid[4][4].ship).toBeNull();
+    expect(gameboard.grid[4][6].ship).toBeNull();
+  });
 });
 
 describe("The Cell class", () => {

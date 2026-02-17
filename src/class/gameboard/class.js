@@ -9,11 +9,17 @@ class Gameboard {
     return this.#grid;
   }
 
-  placeShip(ship, vertically = 0, coordinate) {
-    this.#grid[0][0].markOccupied(); 
-    this.#grid[0][1].markOccupied();
-    this.#grid[0][2].markOccupied(); 
-    this.#grid[0][3].markOccupied(); 
+  placeShip(ship, coordinate, vertically = 0) {
+    let loc = coordinate;
+    if (
+      this.#isInBound(ship, coordinate, vertically) &&
+      this.#doesNotCollide(ship, coordinate, vertically)
+    ) {
+      for (let i = 0; i < ship.length; i++) {
+        this.grid[loc[0]][loc[1]].ship = ship;
+        loc[vertically] += 1;
+      }
+    }
   }
 
   #populateGrid() {
@@ -28,20 +34,33 @@ class Gameboard {
     }
     return grid;
   }
+
+  #isInBound(ship, coordinate, vertically = 0) {
+    return ship.length + coordinate[vertically] > 9 ? false : true;
+  }
+
+  #doesNotCollide(ship, coordinate, vertically = 0) {
+    let loc = [...coordinate];
+    for (let i = 0; i < ship.length; i++) {
+      if (this.grid[loc[0]][loc[1]].ship !== null) return false;
+      loc[vertically] += 1;
+    }
+    return true;
+  }
 }
 
 class Cell {
-  #occupied;
-  constructor(occupied = false) {
-    this.#occupied = occupied;
+  #ship;
+  constructor(ship = null) {
+    this.#ship = ship;
   }
 
-  get occupied() {
-    return this.#occupied;
+  get ship() {
+    return this.#ship;
   }
 
-  markOccupied() {
-    this.#occupied = true;
+  set ship(newShip) {
+    this.#ship = newShip;
   }
 }
 
