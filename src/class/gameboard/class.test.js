@@ -178,6 +178,16 @@ describe("The Gameboard Class", () => {
     gameboard.receiveAttack([8, 8]); 
 
     expect(gameboard.isAllSunk()).toBe(false); 
+  }); 
+
+  test("Gameboard able to mark ship head once ship is placed", () => {
+    const gameboard = new Gameboard(); 
+    const battleship = new Ship("battleship"); 
+
+    gameboard.placeShip(battleship, [3, 3]); 
+
+    expect(gameboard.grid[3][3].shipHead).toBe(true); 
+    expect(gameboard.grid[4][3].shipHead).toBe(false); 
   })
 });
 

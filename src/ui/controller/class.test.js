@@ -57,4 +57,17 @@ describe("The game controller module", () => {
       expect(computerShips.includes(shipName)).toBe(true);
     });
   });
+
+  test("Controller marks ships' direction in ship object", () => {
+    const controller = new Controller();
+    controller.startGame();
+
+    const humanShips = controller.players.find(
+      (player) => player.type === "human",
+    ).gameboard.ships;
+
+    humanShips.forEach((ship) => {
+      expect(ship.direction).toBeDefined();
+    });
+  });
 });

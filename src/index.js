@@ -6,7 +6,9 @@ function main() {
   const appDiv = document.createElement("div"); 
   appDiv.classList.add("app"); 
 
-  const controller = new Controller(); 
+  const controller = new Controller();
+  controller.startGame(); 
+   
   const gameAreaDiv = renderGameArea(controller); 
   appDiv.appendChild(gameAreaDiv); 
 

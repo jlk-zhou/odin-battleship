@@ -39,11 +39,17 @@ class Controller {
 
     humanShipMap.forEach(ship => {
       const shipObject = new Ship(ship.name); 
+      if (ship.vertically === 1) {
+        shipObject.rotate(); 
+      }
       humanBoard.placeShip(shipObject, ship.coordinate, ship.vertically); 
     })
 
     computerShipMap.forEach(ship => {
       const shipObject = new Ship(ship.name); 
+      if (ship.vertically === 1) {
+        shipObject.rotate(); 
+      }
       computerBoard.placeShip(shipObject, ship.coordinate, ship.vertically); 
     })
   }

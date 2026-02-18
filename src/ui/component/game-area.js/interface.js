@@ -1,4 +1,4 @@
-import { renderBoard } from "../gameboard/interface";
+import { renderBoard, renderShips } from "../gameboard/interface";
 import "./style.css";
 
 function renderGameArea(controller) {
@@ -7,7 +7,15 @@ function renderGameArea(controller) {
 
   controller.players.forEach((player) => {
     const boardDiv = renderBoard(player.gameboard);
-    gameAreaDiv.appendChild(boardDiv);
+    boardDiv.classList.add(player.type); 
+
+    if (player.type === "human") {
+      const humanBoardDiv = renderShips(boardDiv, player.gameboard);
+      gameAreaDiv.appendChild(humanBoardDiv);
+    } else {
+      gameAreaDiv.appendChild(boardDiv);
+    }
+
   });
 
   return gameAreaDiv;

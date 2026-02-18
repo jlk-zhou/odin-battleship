@@ -1,12 +1,14 @@
 class Ship {
   #name; 
   #length;
+  #direction; 
   #hits;
   #sunk;
 
-  constructor(name = undefined, hits = 0, sunk = false) {
+  constructor(name = undefined, direction = "horizontal", hits = 0, sunk = false) {
     this.#name = name.toLowerCase(); 
     this.#length = this.#getLengthByName(name.toLowerCase());
+    this.#direction = direction; 
     this.#hits = hits;
     this.#sunk = sunk;
   }
@@ -19,12 +21,20 @@ class Ship {
     return this.#length;
   }
 
+  get direction() {
+    return this.#direction; 
+  }
+
   get hits() {
     return this.#hits;
   }
 
   get sunk() {
     return this.#sunk;
+  }
+
+  rotate() {
+    this.#direction = "vertical"; 
   }
 
   hit() {

@@ -25,4 +25,30 @@ function renderBoard(gameboard) {
   return boardDiv;
 }
 
-export { renderBoard };
+function renderShips(boardDiv, gameboard) {
+  gameboard.grid.forEach((column) => {
+    column.forEach((cell) => {
+      if (cell.shipHead === true) {
+        const headCell = boardDiv.querySelector(
+          `.cell[data-x="${cell.coordinate[0]}"][data-y="${cell.coordinate[1]}"]`,
+        );
+
+        const shipDiv = document.createElement("div"); 
+        shipDiv.classList.add("ship"); 
+        if (cell.ship.direction === "horizontal") {
+          shipDiv.style.width = `${cell.ship.length * 2}em`;
+          shipDiv.style.height = "2em"; 
+        } else if (cell.ship.direction === "vertical") {
+          shipDiv.style.width = "2em"; 
+          shipDiv.style.height = `${cell.ship.length * 2}em`; 
+        }
+
+        headCell.appendChild(shipDiv); 
+      }
+    });
+  });
+
+  return boardDiv;
+}
+
+export { renderBoard, renderShips };

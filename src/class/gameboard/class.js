@@ -20,6 +20,7 @@ class Gameboard {
       this.#isInBound(ship, coordinate, vertically) &&
       this.#doesNotCollide(ship, coordinate, vertically)
     ) {
+      this.grid[loc[0]][loc[1]].markShipHead(); 
       for (let i = 0; i < ship.length; i++) {
         this.grid[loc[0]][loc[1]].ship = ship;
         loc[vertically] += 1;
@@ -46,13 +47,13 @@ class Gameboard {
 
   #populateGrid() {
     const grid = [];
-    for (let i = 0; i < 10; i++) {
-      const gridRow = [];
-      for (let j = 0; j < 10; j++) {
-        const gridCell = new Cell();
-        gridRow.push(gridCell);
+    for (let x = 0; x < 10; x++) {
+      const gridColumn = [];
+      for (let y = 0; y < 10; y++) {
+        const gridCell = new Cell(x, y);
+        gridColumn.push(gridCell);
       }
-      grid.push(gridRow);
+      grid.push(gridColumn);
     }
     return grid;
   }
@@ -72,16 +73,28 @@ class Gameboard {
 }
 
 class Cell {
+  #coordinate; 
   #ship;
+  #shipHead; 
   #shot;
 
-  constructor(ship = null, shot = false) {
+  constructor(x, y, ship = null, shipHead = false, shot = false) {
+    this.#coordinate = [x, y]; 
     this.#ship = ship;
+    this.#shipHead = shipHead; 
     this.#shot = shot;
+  }
+
+  get coordinate() {
+    return this.#coordinate; 
   }
 
   get ship() {
     return this.#ship;
+  }
+
+  get shipHead() {
+    return this.#shipHead; 
   }
 
   get shot() {
@@ -90,6 +103,10 @@ class Cell {
 
   set ship(newShip) {
     this.#ship = newShip;
+  }
+
+  markShipHead() {
+    this.#shipHead = true; 
   }
 
   shoot() {
