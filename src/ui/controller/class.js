@@ -3,16 +3,22 @@ import { Ship } from "../../class/ship/class.js";
 
 class Controller {
   #players;
+  #gameState; 
 
   constructor() {
     this.#players = [new Player("human"), new Player("computer")];
+    this.#gameState = "before"; 
   }
 
   get players() {
     return this.#players;
   }
 
-  startGame() {
+  get gameState() {
+    return this.#gameState; 
+  }
+
+  placeShips() {
     const humanBoard = this.#players.find(
       (player) => player.type === "human",
     ).gameboard;
@@ -52,6 +58,28 @@ class Controller {
       }
       computerBoard.placeShip(shipObject, ship.coordinate, ship.vertically); 
     })
+  }
+
+  startGame() {
+    this.#gameState = "during"; 
+    return; 
+  }
+
+  playerMove() {
+    return; 
+  } 
+
+  switchTurn() {
+    return; 
+  }
+
+  computerMove() {
+    return; 
+  }
+
+  checkWin() {
+    this.#gameState = "end"; 
+    return; 
   }
 }
 

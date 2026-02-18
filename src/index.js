@@ -7,7 +7,7 @@ function main() {
   appDiv.classList.add("app"); 
 
   const controller = new Controller();
-  controller.startGame(); 
+  controller.placeShips(); 
    
   const gameAreaDiv = renderGameArea(controller); 
   appDiv.appendChild(gameAreaDiv); 
