@@ -1,22 +1,18 @@
-import { renderBoard, renderShips } from "../gameboard/interface";
+import { renderHumanBoard, renderComputerBoard } from "../gameboard/interface";
 import "./style.css";
 
 function renderGameArea(controller) {
   const gameAreaDiv = document.createElement("div");
   gameAreaDiv.classList.add("game-area");
 
-  controller.players.forEach((player) => {
-    const boardDiv = renderBoard(player.gameboard);
-    boardDiv.classList.add(player.type); 
+  const humanBoard = controller.players.find(player => player.type === "human").gameboard; 
+  const computerBoard = controller.players.find(player => player.type === "computer").gameboard; 
 
-    if (player.type === "human") {
-      const humanBoardDiv = renderShips(boardDiv, player.gameboard);
-      gameAreaDiv.appendChild(humanBoardDiv);
-    } else {
-      gameAreaDiv.appendChild(boardDiv);
-    }
+  const humanBoardDiv = renderHumanBoard(humanBoard); 
+  const computerBoardDiv = renderComputerBoard(computerBoard); 
 
-  });
+  gameAreaDiv.appendChild(humanBoardDiv); 
+  gameAreaDiv.appendChild(computerBoardDiv); 
 
   return gameAreaDiv;
 }

@@ -13,7 +13,7 @@ function renderColumn(column) {
   return columnDiv;
 }
 
-function renderBoard(gameboard) {
+function renderGrid(gameboard) {
   const boardDiv = document.createElement("div");
   boardDiv.classList.add("gameboard");
 
@@ -25,30 +25,39 @@ function renderBoard(gameboard) {
   return boardDiv;
 }
 
-function renderShips(boardDiv, gameboard) {
+function renderHumanBoard(gameboard) {
+  const humanBoardDiv = renderGrid(gameboard);
+  humanBoardDiv.classList.add("human");
+
   gameboard.grid.forEach((column) => {
     column.forEach((cell) => {
       if (cell.shipHead === true) {
-        const headCell = boardDiv.querySelector(
+        const headCell = humanBoardDiv.querySelector(
           `.cell[data-x="${cell.coordinate[0]}"][data-y="${cell.coordinate[1]}"]`,
         );
 
-        const shipDiv = document.createElement("div"); 
-        shipDiv.classList.add("ship"); 
+        const shipDiv = document.createElement("div");
+        shipDiv.classList.add("ship");
         if (cell.ship.direction === "horizontal") {
           shipDiv.style.width = `${cell.ship.length * 2}em`;
-          shipDiv.style.height = "2em"; 
+          shipDiv.style.height = "2em";
         } else if (cell.ship.direction === "vertical") {
-          shipDiv.style.width = "2em"; 
-          shipDiv.style.height = `${cell.ship.length * 2}em`; 
+          shipDiv.style.width = "2em";
+          shipDiv.style.height = `${cell.ship.length * 2}em`;
         }
 
-        headCell.appendChild(shipDiv); 
+        headCell.appendChild(shipDiv);
       }
     });
   });
 
-  return boardDiv;
+  return humanBoardDiv;
 }
 
-export { renderBoard, renderShips };
+function renderComputerBoard(gameboard) {
+  const computerBoardDiv = renderGrid(gameboard);
+  computerBoardDiv.classList.add("computer");
+  return computerBoardDiv;
+}
+
+export { renderHumanBoard, renderComputerBoard };
