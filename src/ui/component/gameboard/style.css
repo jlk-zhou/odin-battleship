@@ -10,7 +10,6 @@
   position: relative; 
   background-color: blue;
   opacity: 0.25; 
-  border: 5px solid black; 
   z-index: 1; 
 }
 

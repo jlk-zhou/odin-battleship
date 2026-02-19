@@ -9,3 +9,11 @@
 .shot {
   background-color: pink; 
 }
+
+.has-ship.shot {
+  background-color: red; 
+}
+
+.has-ship.shot.sunk {
+  background-color: black; 
+}
