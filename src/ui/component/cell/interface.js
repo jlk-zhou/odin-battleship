@@ -13,7 +13,7 @@ function renderCell(cell) {
     cellDiv.dataset.ship = cell.ship.name; 
   }
   if (cell.shot) {
-    cellDiv.dataset.shot = cell.shot; 
+    cellDiv.classList.add("shot"); 
   }
 
   return cellDiv; 

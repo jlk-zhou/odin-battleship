@@ -3,6 +3,9 @@
   width: 2em; 
   height: 2em; 
   border: 0.5px solid black;
-  position: relative;  
+  position: relative; 
 } 
 
+.shot {
+  background-color: pink; 
+}

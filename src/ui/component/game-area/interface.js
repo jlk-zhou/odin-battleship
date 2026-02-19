@@ -11,9 +11,16 @@ function renderPSA(controller) {
     case "before":
       PSAMessage.textContent = "Place your ships. ";
       break;
-    case "during":
-      PSAMessage.textContent = "Player's turn. ";
+    case "during": {
+      let message;
+      if (controller.activePlayer === "human") {
+        message = "It's your turn. ";
+      } else if (controller.activePlayer === "computer") {
+        message = "Computer thinking... ";
+      }
+      PSAMessage.textContent = message;
       break;
+    }
   }
 
   PSADiv.appendChild(PSAMessage);
@@ -60,6 +67,13 @@ function renderGameBoards(controller) {
     (player) => player.type === "computer",
   ).gameboard;
   const computerBoardDiv = renderComputerBoard(computerBoard);
+
+  if (controller.activePlayer === "human") {
+    computerBoardDiv.addEventListener("click", (event) => {
+      controller.humanMove([event.target.dataset.x, event.target.dataset.y]);
+      refreshGameArea(controller);
+    });
+  }
 
   // Append both gameboards
   const gameboardsDiv = document.createElement("div");
@@ -109,4 +123,4 @@ function refreshGameArea(controller) {
   appDiv.appendChild(gameAreaDiv);
 }
 
-export { renderApp };
+export { renderApp, refreshGameArea };
