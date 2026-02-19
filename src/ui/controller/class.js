@@ -5,11 +5,13 @@ import { refreshGameArea } from "../component/game-area/interface.js";
 class Controller {
   #players;
   #gameState;
+  #winner;
   #activePlayer;
 
   constructor() {
     this.#players = [new Player("human"), new Player("computer")];
     this.#gameState = "before";
+    this.#winner = undefined;
     this.#activePlayer = undefined;
   }
 
@@ -21,11 +23,18 @@ class Controller {
     return this.#gameState;
   }
 
+  get winner() {
+    return this.#winner;
+  }
+
   get activePlayer() {
     return this.#activePlayer;
   }
 
   placeShips() {
+    this.#gameState = "before"; 
+    this.#winner = undefined; 
+
     const humanBoard = this.#players.find(
       (player) => player.type === "human",
     ).gameboard;
@@ -80,7 +89,13 @@ class Controller {
 
     if (computerBoard.grid[coordinate[0]][coordinate[1]].shot === false) {
       computerBoard.receiveAttack(coordinate);
-      this.switchTurn();
+      this.#winner = this.checkWinner();
+      if (this.#winner !== undefined) {
+        this.#gameState = "end";
+        this.#activePlayer = undefined;
+      } else {
+        this.switchTurn();
+      }
     }
 
     return;
@@ -117,15 +132,29 @@ class Controller {
       }
 
       humanBoard.receiveAttack(randomCoordinate);
-      this.switchTurn();
+      this.#winner = this.checkWinner();
+      if (this.#winner !== undefined) {
+        this.#gameState = "end";
+        this.#activePlayer = undefined;
+      } else {
+        this.switchTurn();
+      }
       refreshGameArea(this);
-    }, 1000);
+    }, 500);
     return;
   }
 
-  checkWin() {
-    this.#gameState = "end";
-    return;
+  checkWinner() {
+    const humanBoard = this.#players.find(
+      (player) => player.type === "human",
+    ).gameboard;
+    const computerBoard = this.#players.find(
+      (player) => player.type === "computer"
+    ).gameboard; 
+
+    if (humanBoard.isAllSunk()) return "computer"; 
+    else if (computerBoard.isAllSunk()) return "human"; 
+    else return; 
   }
 }
 

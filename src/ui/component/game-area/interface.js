@@ -1,4 +1,5 @@
 import { renderHumanBoard, renderComputerBoard } from "../gameboard/interface";
+import { Controller } from "../../controller/class";
 import "./style.css";
 
 function renderPSA(controller) {
@@ -21,6 +22,16 @@ function renderPSA(controller) {
       PSAMessage.textContent = message;
       break;
     }
+    case "end": {
+      let message;
+      if (controller.winner === "human") {
+        message = "You win!";
+      } else if (controller.winner === "computer") {
+        message = "Computer wins!";
+      }
+      PSAMessage.textContent = message;
+      break;
+    }
   }
 
   PSADiv.appendChild(PSAMessage);
@@ -38,19 +49,23 @@ function renderStartGameButton(controller) {
     case "before":
       startGameButton.textContent = "Start Game";
       startGameButton.style.display = "block";
+      startGameButton.addEventListener("click", () => {
+        controller.startGame();
+        refreshGameArea(controller);
+      });
       break;
     case "end":
       startGameButton.textContent = "New Game";
       startGameButton.style.display = "block";
+      startGameButton.addEventListener("click", () => {
+        const newGame = new Controller(); 
+        newGame.placeShips(); 
+        refreshGameArea(newGame); 
+      })
       break;
     default:
       startGameButton.style.display = "none";
   }
-
-  startGameButton.addEventListener("click", () => {
-    controller.startGame();
-    refreshGameArea(controller);
-  });
 
   return startGameButton;
 }
