@@ -1,12 +1,12 @@
 class Gameboard {
   #grid;
   #ships;
-  #shotCells; 
+  #shotCells;
 
   constructor() {
     this.#grid = this.#populateGrid();
     this.#ships = [];
-    this.#shotCells = []; 
+    this.#shotCells = [];
   }
 
   get grid() {
@@ -15,19 +15,26 @@ class Gameboard {
 
   get ships() {
     return this.#ships;
-  } 
+  }
 
   get shotCells() {
-    return this.#shotCells; 
+    return this.#shotCells;
+  }
+
+  isLegal(ship, coordinate, vertically = 0) {
+    if (
+      this.#isInBound(ship, coordinate, vertically) &&
+      this.#doesNotCollide(ship, coordinate, vertically) && 
+      !this.touchesOtherShips(ship, coordinate, vertically)
+    ) {
+      return true;
+    } else return false;
   }
 
   placeShip(ship, coordinate, vertically = 0) {
-    let loc = coordinate;
-    if (
-      this.#isInBound(ship, coordinate, vertically) &&
-      this.#doesNotCollide(ship, coordinate, vertically)
-    ) {
-      this.grid[loc[0]][loc[1]].markShipHead(); 
+    let loc = [...coordinate];
+    if (this.isLegal(ship, coordinate, vertically)) {
+      this.grid[loc[0]][loc[1]].markShipHead();
       for (let i = 0; i < ship.length; i++) {
         this.grid[loc[0]][loc[1]].ship = ship;
         loc[vertically] += 1;
@@ -39,7 +46,7 @@ class Gameboard {
   receiveAttack(coordinate) {
     const cell = this.#grid[coordinate[0]][coordinate[1]];
     cell.shoot();
-    this.#shotCells.push(coordinate); 
+    this.#shotCells.push(coordinate);
 
     const ship = cell.ship;
     if (ship) {
@@ -78,23 +85,63 @@ class Gameboard {
     }
     return true;
   }
+
+  touchesOtherShips(ship, coordinate, vertically = 0) {
+    let loc = [...coordinate];
+
+    // Detect whether downside touches other ships
+    let downside = [...loc];
+    downside[1 - vertically] -= 1;
+    if (downside[1 - vertically] >= 0) {
+      for (let i = 0; i < ship.length; i++) {
+        if (this.grid[downside[0]][downside[1]].ship !== null) return true;
+        downside[vertically] += 1;
+      }
+    }
+
+    // Detect whether upside touches other ships
+    let upside = [...loc];
+    upside[1 - vertically] += 1;
+    if (upside[1 - vertically] <= 9) {
+      for (let i = 0; i < ship.length; i++) {
+        if (this.grid[upside[0]][upside[1]].ship !== null) return true;
+        upside[vertically] += 1;
+      }
+    }
+
+    // Detect whether tips and toes touch other ships
+    let tip = [...loc];
+    tip[vertically] -= 1;
+    if (tip[vertically] >= 0) {
+      if (this.grid[tip[0]][tip[1]].ship !== null) return true;
+    }
+
+    let toe = [...loc];
+    toe[vertically] += ship.length;
+    if (toe[vertically] <= 9) {
+      if (this.grid[toe[0]][toe[1]].ship !== null) return true;
+    }
+
+    // If managed to get to here, the ship doesn't touch any other ship
+    return false;
+  }
 }
 
 class Cell {
-  #coordinate; 
+  #coordinate;
   #ship;
-  #shipHead; 
+  #shipHead;
   #shot;
 
   constructor(x, y, ship = null, shipHead = false, shot = false) {
-    this.#coordinate = [x, y]; 
+    this.#coordinate = [x, y];
     this.#ship = ship;
-    this.#shipHead = shipHead; 
+    this.#shipHead = shipHead;
     this.#shot = shot;
   }
 
   get coordinate() {
-    return this.#coordinate; 
+    return this.#coordinate;
   }
 
   get ship() {
@@ -102,7 +149,7 @@ class Cell {
   }
 
   get shipHead() {
-    return this.#shipHead; 
+    return this.#shipHead;
   }
 
   get shot() {
@@ -114,7 +161,7 @@ class Cell {
   }
 
   markShipHead() {
-    this.#shipHead = true; 
+    this.#shipHead = true;
   }
 
   shoot() {

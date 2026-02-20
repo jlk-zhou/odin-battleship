@@ -54,17 +54,14 @@ function renderStartGameButton(controller) {
         refreshGameArea(controller);
       });
       break;
-    case "end":
+    default:
       startGameButton.textContent = "New Game";
       startGameButton.style.display = "block";
       startGameButton.addEventListener("click", () => {
-        const newGame = new Controller(); 
-        newGame.placeShips(); 
-        refreshGameArea(newGame); 
-      })
-      break;
-    default:
-      startGameButton.style.display = "none";
+        const newGame = new Controller();
+        newGame.placeShips();
+        refreshGameArea(newGame);
+      });
   }
 
   return startGameButton;

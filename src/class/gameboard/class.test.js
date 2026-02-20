@@ -188,6 +188,26 @@ describe("The Gameboard Class", () => {
 
     expect(gameboard.grid[3][3].shipHead).toBe(true); 
     expect(gameboard.grid[4][3].shipHead).toBe(false); 
+  }); 
+
+  test("Can detect whether a ship touches another", () => {
+    const gameboard = new Gameboard();
+    const carrier = new Ship("carrier"); 
+    const battleship = new Ship("battleship"); 
+    const cruiser = new Ship("cruiser"); 
+
+    gameboard.placeShip(carrier, [1, 3]); 
+    gameboard.placeShip(battleship, [8, 1], 1); 
+
+    expect(gameboard.touchesOtherShips(cruiser, [5, 2])).toBe(true); 
+    expect(gameboard.touchesOtherShips(cruiser, [2, 4])).toBe(true); 
+    expect(gameboard.touchesOtherShips(cruiser, [7, 3], 1)).toBe(true); 
+    expect(gameboard.touchesOtherShips(cruiser, [9, 0], 1)).toBe(true); 
+    expect(gameboard.touchesOtherShips(cruiser, [6, 2], 1)).toBe(true); 
+    expect(gameboard.touchesOtherShips(cruiser, [5, 1])).toBe(true); 
+    expect(gameboard.touchesOtherShips(cruiser, [1, 8])).toBe(false); 
+    expect(gameboard.touchesOtherShips(cruiser, [5, 5], 1)).toBe(false); 
+    expect(gameboard.touchesOtherShips(cruiser, [6, 4], 1)).toBe(false); 
   })
 });
 

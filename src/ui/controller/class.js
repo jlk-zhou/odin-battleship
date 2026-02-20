@@ -1,6 +1,7 @@
 import { Player } from "../../class/player/class.js";
 import { Ship } from "../../class/ship/class.js";
 import { refreshGameArea } from "../component/game-area/interface.js";
+import { Gameboard } from "../../class/gameboard/class.js";
 
 class Controller {
   #players;
@@ -31,9 +32,47 @@ class Controller {
     return this.#activePlayer;
   }
 
+  generateRandomMap() {
+    const gameboard = new Gameboard();
+
+    const shipMap = [];
+    const ships = [
+      "carrier",
+      "battleship",
+      "cruiser",
+      "submarine",
+      "destroyer",
+    ];
+
+    for (const ship of ships) {
+      const shipObject = new Ship(ship);
+      let coordinate, vertically;
+      while (true) {
+        coordinate = [
+          Math.floor(Math.random() * 10),
+          Math.floor(Math.random() * 10),
+        ];
+        vertically = Math.floor(Math.random() * 2);
+
+        if (gameboard.isLegal(shipObject, coordinate, vertically)) {
+          gameboard.placeShip(shipObject, coordinate, vertically);
+          const mapObject = {
+            name: ship,
+            coordinate: coordinate,
+            vertically: vertically,
+          };
+          shipMap.push(mapObject);
+          break;
+        }
+      }
+    }
+
+    return shipMap;
+  }
+
   placeShips() {
-    this.#gameState = "before"; 
-    this.#winner = undefined; 
+    this.#gameState = "before";
+    this.#winner = undefined;
 
     const humanBoard = this.#players.find(
       (player) => player.type === "human",
@@ -43,21 +82,10 @@ class Controller {
       (player) => player.type === "computer",
     ).gameboard;
 
-    const humanShipMap = [
-      { name: "carrier", coordinate: [2, 7], vertically: 0 },
-      { name: "battleship", coordinate: [8, 2], vertically: 1 },
-      { name: "cruiser", coordinate: [3, 3], vertically: 0 },
-      { name: "submarine", coordinate: [1, 5], vertically: 0 },
-      { name: "destroyer", coordinate: [1, 1], vertically: 1 },
-    ];
+    const humanShipMap = this.generateRandomMap();
 
-    const computerShipMap = [
-      { name: "carrier", coordinate: [1, 2], vertically: 1 },
-      { name: "battleship", coordinate: [4, 4], vertically: 1 },
-      { name: "cruiser", coordinate: [6, 8], vertically: 0 },
-      { name: "submarine", coordinate: [7, 3], vertically: 1 },
-      { name: "destroyer", coordinate: [5, 1], vertically: 0 },
-    ];
+    const computerShipMap = this.generateRandomMap(); 
+    console.log(computerShipMap); 
 
     humanShipMap.forEach((ship) => {
       const shipObject = new Ship(ship.name);
@@ -149,12 +177,12 @@ class Controller {
       (player) => player.type === "human",
     ).gameboard;
     const computerBoard = this.#players.find(
-      (player) => player.type === "computer"
-    ).gameboard; 
+      (player) => player.type === "computer",
+    ).gameboard;
 
-    if (humanBoard.isAllSunk()) return "computer"; 
-    else if (computerBoard.isAllSunk()) return "human"; 
-    else return; 
+    if (humanBoard.isAllSunk()) return "computer";
+    else if (computerBoard.isAllSunk()) return "human";
+    else return;
   }
 }
 
