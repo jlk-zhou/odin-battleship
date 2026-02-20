@@ -1,0 +1,12 @@
+:root {
+  --ship-color: #15a1d8; 
+  --hit-color: #c6281f; 
+  --miss-color: #f7a19c; 
+  --sink-color: #2E282A; 
+  --background-color: #e8e2d9; 
+  --cell-color-hover: #c6c0b6; 
+  --button-color: #3C474B; 
+  --button-color-hover: #162521; 
+  --font-color-light: #E8E2D9; 
+  --font-color-dark: #162521; 
+}

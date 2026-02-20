@@ -81,10 +81,13 @@ function renderGameBoards(controller) {
   const computerBoardDiv = renderComputerBoard(computerBoard);
 
   if (controller.activePlayer === "human") {
-    computerBoardDiv.addEventListener("click", (event) => {
-      controller.humanMove([event.target.dataset.x, event.target.dataset.y]);
-      refreshGameArea(controller);
-    });
+    const computerGrid = computerBoardDiv
+      .querySelector(".grid");
+      computerGrid.classList.add("active"); 
+      computerGrid.addEventListener("click", (event) => {
+        controller.humanMove([event.target.dataset.x, event.target.dataset.y]);
+        refreshGameArea(controller);
+      });
   }
 
   // Append both gameboards

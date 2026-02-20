@@ -1,19 +1,27 @@
 .cell {
-  box-sizing: border-box; 
-  width: 2em; 
-  height: 2em; 
-  border: 0.5px solid black;
-  position: relative; 
-} 
+  box-sizing: border-box;
+  width: 2em;
+  height: 2em;
+  border: 0.5px solid var(--font-color-dark);
+  position: relative;
+}
+
+.grid.active .cell:not(.shot):not(.has-ship.shot):not(.has-ship.shot.sunk) {
+  cursor: pointer;
+}
+
+.grid.active .cell:not(.shot):not(.has-ship.shot):not(.has-ship.shot.sunk):hover {
+  background-color: var(--cell-color-hover);
+}
 
 .shot {
-  background-color: pink; 
+  background-color: var(--miss-color);
 }
 
 .has-ship.shot {
-  background-color: red; 
+  background-color: var(--hit-color);
 }
 
 .has-ship.shot.sunk {
-  background-color: black; 
+  background-color: var(--sink-color);
 }

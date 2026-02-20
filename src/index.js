@@ -1,6 +1,8 @@
 import { Controller } from "./ui/controller/class.js"; 
 import { renderApp } from "./ui/component/game-area/interface.js"; 
-import "./style.css";
+import "./style/reset.css"; 
+import "./style/color.css";
+import "./style/style.css"; 
 
 function main() {
   const controller = new Controller();
